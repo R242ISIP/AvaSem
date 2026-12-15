@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:AvaSem.ViewModels"
+        xmlns:e="using:AvaSem.Entities"
+        x:Class="AvaSem.Views.OrderEditWindow"
+        x:DataType="vm:OrderEditViewModel"
+        Title="{Binding WindowTitle}"
+        Icon="/Assets/Icon.png"
+        Width="460" Height="480"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Артикул товара:"/>
+        <ComboBox ItemsSource="{Binding Articles}" SelectedItem="{Binding SelectedArticle}" HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="e:Article">
+                    <TextBlock Text="{Binding Article1}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Количество:"/>
+        <TextBox Text="{Binding AmountText}"/>
+
+        <TextBlock Text="Статус заказа:"/>
+        <ComboBox ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus}" HorizontalAlignment="Stretch"/>
+
+        <TextBlock Text="Адрес пункта выдачи:"/>
+        <ComboBox ItemsSource="{Binding Pickups}" SelectedItem="{Binding SelectedPickup}" HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="e:Pickup">
+                    <TextBlock Text="{Binding PickupAddress}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Дата заказа:"/>
+        <DatePicker SelectedDate="{Binding OrderDate}" HorizontalAlignment="Stretch"/>
+
+        <TextBlock Text="Дата доставки:"/>
+        <DatePicker SelectedDate="{Binding DeliveryDate}" HorizontalAlignment="Stretch"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Назад" Command="{Binding CancelCommand}"/>
+            <Button Content="Сохранить" Classes="accent" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,104 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:AvaSem.ViewModels"
+        xmlns:e="using:AvaSem.Entities"
+        x:Class="AvaSem.Views.ProductEditWindow"
+        x:DataType="vm:ProductEditViewModel"
+        Title="{Binding WindowTitle}"
+        Icon="/Assets/Icon.png"
+        Width="520" Height="680"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    <ScrollViewer Padding="20">
+        <StackPanel Spacing="10">
+            <StackPanel IsVisible="{Binding IsEditMode}" Spacing="3">
+                <TextBlock Text="ID товара:"/>
+                <TextBox Text="{Binding ProductIdText}" IsReadOnly="True" Background="#EEEEEE"/>
+            </StackPanel>
+
+            <StackPanel Spacing="5" HorizontalAlignment="Center">
+                <Border BorderBrush="Black" BorderThickness="1" Width="300" Height="200">
+                    <Image Source="{Binding PreviewImage}" Stretch="Uniform"/>
+                </Border>
+                <Button Content="Выбрать / заменить фото" HorizontalAlignment="Center" Click="OnPickPhotoClick"/>
+            </StackPanel>
+
+            <TextBlock Text="Артикул:"/>
+            <ComboBox ItemsSource="{Binding Articles}" SelectedItem="{Binding SelectedArticle}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="e:Article">
+                        <TextBlock Text="{Binding Article1}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <TextBlock Text="Наименование товара:"/>
+            <ComboBox ItemsSource="{Binding Subcategories}" SelectedItem="{Binding SelectedSubcategory}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="e:Subcategory">
+                        <TextBlock Text="{Binding SubcategoryName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <TextBlock Text="Категория товара:"/>
+            <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="e:Category">
+                        <TextBlock Text="{Binding CategoryName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <TextBlock Text="Описание товара:"/>
+            <TextBox Text="{Binding Description}" Height="60" AcceptsReturn="True" TextWrapping="Wrap"/>
+
+            <TextBlock Text="Производитель:"/>
+            <ComboBox ItemsSource="{Binding Manufacturers}" SelectedItem="{Binding SelectedManufacturer}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="e:Manufacturer">
+                        <TextBlock Text="{Binding ManufacturerName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <TextBlock Text="Поставщик:"/>
+            <ComboBox ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="e:Supplier">
+                        <TextBlock Text="{Binding SupplierName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <StackPanel>
+                    <TextBlock Text="Цена (руб.):"/>
+                    <TextBox Text="{Binding PriceText}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Единица измерения:"/>
+                    <TextBox Text="{Binding CountSystem}"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <StackPanel>
+                    <TextBlock Text="Количество на складе:"/>
+                    <TextBox Text="{Binding AmountText}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Действующая скидка (%):"/>
+                    <TextBox Text="{Binding DiscountText}"/>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,15,0,0">
+                <Button Content="Назад" Command="{Binding CancelCommand}"/>
+                <Button Content="Сохранить" Classes="accent" Command="{Binding SaveCommand}"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

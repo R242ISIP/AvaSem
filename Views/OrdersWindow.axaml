@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:AvaSem.ViewModels"
+        xmlns:e="using:AvaSem.Entities"
+        x:Class="AvaSem.Views.OrdersWindow"
+        x:DataType="vm:OrdersViewModel"
+        Title="ООО «Обувь» — Список заказов"
+        Icon="/Assets/Icon.png"
+        Width="950" Height="650"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#7FFF00" Padding="15,10">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
+                    <Image Source="/Assets/Icon.png" Height="45" Stretch="Uniform"/>
+                    <TextBlock Text="Заказы клиентов" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Grid.Column="2" Content="Назад к товарам" Command="{Binding BackCommand}"/>
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" IsVisible="{Binding IsAdminVisible}" Padding="15,10" Background="#F5F5F5" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="15" HorizontalAlignment="Right">
+                <Button Content="Добавить заказ" Classes="accent" Command="{Binding AddOrderCommand}"/>
+                <Button Content="Удалить выбранный заказ" Command="{Binding DeleteOrderCommand}"/>
+            </StackPanel>
+        </Border>
+
+        <ListBox x:Name="OrdersList" ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder}"
+                 Tapped="OnOrderTapped" Margin="15" Background="Transparent">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="e:Order">
+                    <Border Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="0,0,0,8" Padding="12">
+                        <Grid ColumnDefinitions="*,180" ColumnSpacing="15">
+                            <StackPanel Spacing="4" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ArticlesSummary, StringFormat='Артикул заказа: {0}'}" FontWeight="Bold" FontSize="15" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding OrderStatus, StringFormat='Статус заказа: {0}'}"/>
+                                <TextBlock Text="{Binding PickupAddress, StringFormat='Адрес пункта выдачи: {0}'}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding OrderDateText, StringFormat='Дата заказа: {0}'}"/>
+                            </StackPanel>
+
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,0" Padding="10,0,0,0">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="Дата доставки" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding DeliveryDateText}" FontSize="16" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>
